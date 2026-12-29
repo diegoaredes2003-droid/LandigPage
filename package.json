@@ -1,0 +1,19 @@
+{
+  "name": "cineflix-landing-api",
+  "version": "1.0.0",
+  "description": "Landing page inspirada en netflix.co con API REST para correo de bienvenida",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

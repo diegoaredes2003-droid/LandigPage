@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio · Perfil Básico — CineFlix Colombia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='22' fill='%23E50914'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="browse-page" data-plan="basico">
+  <header class="browse-nav" id="browseNav">
+    <div class="browse-nav-left">
+      <a href="/" class="brand-logo" aria-label="CineFlix Inicio">
+        <svg viewBox="0 0 180 48" class="logo-svg browse-logo-svg" aria-hidden="true">
+          <text x="0" y="38" font-family="'Bebas Neue', Impact, sans-serif" font-size="42" font-weight="900" letter-spacing="2" fill="#E50914">CINEFLIX</text>
+        </svg>
+      </a>
+      <nav class="browse-links" aria-label="Navegación principal">
+        <a href="#top" class="active" data-filter="all">Inicio</a>
+        <a href="#rows" data-filter="Serie">Series</a>
+        <a href="#rows" data-filter="Película">Películas</a>
+        <a href="#rows" data-filter="all">Novedades populares</a>
+        <a href="#rows" data-filter="mylist">Mi lista</a>
+      </nav>
+    </div>
+
+    <div class="browse-nav-right">
+      <span class="browse-plan-chip plan-badge-basico" id="planChip">BÁSICO · HD</span>
+      <button type="button" class="browse-icon-btn" id="searchToggleBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+      </button>
+      <button type="button" class="browse-icon-btn" id="notifBtn" aria-label="Notificaciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 01-3.46 0" />
+        </svg>
+      </button>
+      <div class="browse-profile-wrap">
+        <button type="button" class="browse-avatar-btn" id="profileMenuBtn" aria-expanded="false" aria-label="Menú de perfil">
+          <span class="browse-avatar avatar-basico" aria-hidden="true">:)</span>
+          <span class="browse-user-name" id="headerUserName">Usuario</span>
+          <svg class="browse-caret" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 6l4 4 4-4H4z" />
+          </svg>
+        </button>
+        <div class="browse-dropdown" id="profileDropdown" hidden>
+          <div class="browse-dropdown-info">
+            <strong id="accountName">—</strong>
+            <span id="accountEmail">—</span>
+            <small id="accountPlan">Plan Básico</small>
+          </div>
+          <button type="button" class="browse-dropdown-logout" id="logoutBtn">Cerrar sesión en CineFlix</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="browse-billboard">
+      <img src="assets/hero-bg.jpg" alt="" class="browse-billboard-bg" id="heroBgImg" />
+      <div class="browse-billboard-vignette"></div>
+
+      <div class="browse-billboard-content">
+        <span class="browse-hero-kicker" id="heroKicker">CINEFLIX · PLAN BÁSICO (HD 720p)</span>
+        <h1 class="browse-hero-title" id="heroTitle">HORIZONTE CARMESÍ</h1>
+        <p class="browse-hero-desc" id="heroDesc">
+          Una astronauta aislada descubre un monolito pulsante en un planeta de obsidiana que altera la percepción del tiempo.
+        </p>
+        <div class="browse-hero-actions">
+          <button type="button" class="btn-play-white" id="heroPlayBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+            <span>Reproducir</span>
+          </button>
+          <button type="button" class="btn-info-gray" id="heroInfoBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Más información</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="browse-rows" id="rows">
+      <div class="browse-row">
+        <h2 class="browse-row-title" id="row1Title">Tendencias actuales</h2>
+        <div class="browse-row-track" id="row1Track"></div>
+      </div>
+
+      <div class="browse-row">
+        <h2 class="browse-row-title" id="row2Title">Tu catálogo Básico</h2>
+        <div class="browse-row-track" id="row2Track"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card detail-modal">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="detail-hero">
+        <img id="modalPoster" src="" alt="" />
+        <div class="detail-hero-overlay"></div>
+        <div class="detail-hero-title">
+          <span class="detail-badge" id="modalQuality">HD</span>
+          <h3 id="modalTitle"></h3>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-meta" id="modalMeta"></div>
+        <p class="detail-desc" id="modalDesc"></p>
+        <button type="button" class="btn-play-white" id="modalPlayBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+          <span>Reproducir ahora</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgrade Plan Modal -->
+  <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle" hidden>
+    <div class="modal-card upgrade-modal">
+      <button type="button" class="modal-close" id="closeUpgradeModal" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <span class="welcome-badge plan-badge-premium">SOLO PLAN PREMIUM</span>
+      <h3 id="upgradeTitle">Cambia al Plan Premium para ver este título</h3>
+      <p class="upgrade-desc" id="upgradeDesc">
+        Este título es exclusivo para usuarios del Plan Premium ($ 38.900 / mes). Actualiza tu plan para disfrutarlo en 4K Ultra HD + HDR y hasta 4 pantallas simultáneas.
+      </p>
+      <div class="upgrade-actions">
+        <a href="/registro.html" class="btn-signin-submit upgrade-cta" id="upgradePlanLink">Cambiar a Plan Premium</a>
+        <button type="button" class="btn-info-gray" id="dismissUpgradeBtn">Seguir en mi plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="modal-backdrop player-backdrop" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" hidden>
+    <div class="player-shell">
+      <div class="player-topbar">
+        <button type="button" class="player-back-btn" id="closePlayerModal" aria-label="Cerrar reproductor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Volver al catálogo</span>
+        </button>
+        <div class="player-meta-head">
+          <h3 id="playerTitle">Reproduciendo</h3>
+          <span class="quality-pill" id="playerQuality">HD</span>
+        </div>
+      </div>
+      <div class="player-video-wrap">
+        <video id="movieVideoPlayer" class="player-video" controls autoplay playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="perfil.js"></script>
+</body>
+</html>

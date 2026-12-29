@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienvenido — CineFlix Colombia</title>
+  <meta name="description" content="Tu espacio personal en CineFlix Colombia. Disfruta películas y series ilimitadas." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='22' fill='%23E50914'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="welcome-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-logo" aria-label="CineFlix Inicio">
+        <svg viewBox="0 0 180 48" class="logo-svg" aria-hidden="true">
+          <text x="0" y="38" font-family="'Bebas Neue', Impact, sans-serif" font-size="44" font-weight="900" letter-spacing="2" fill="#E50914">CINEFLIX</text>
+        </svg>
+      </a>
+
+      <div class="header-actions">
+        <span class="welcome-user-pill" id="headerUserEmail"></span>
+        <button type="button" class="btn-signin" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="welcome-main">
+    <section class="welcome-hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" class="hero-img" />
+        <div class="hero-gradient"></div>
+      </div>
+
+      <div class="welcome-hero-content">
+        <span class="welcome-badge">SESIÓN INICIADA</span>
+        <h1 class="welcome-title" id="welcomeGreeting">¡Bienvenido a CineFlix!</h1>
+        <p class="welcome-subtitle" id="welcomeSubtitle">
+          Tu cuenta está lista. Disfruta de estrenos, series originales y documentales sin límites.
+        </p>
+
+        <div class="welcome-account-card">
+          <div class="account-stat">
+            <span class="account-label">Usuario</span>
+            <strong id="accountName">—</strong>
+          </div>
+          <div class="account-stat">
+            <span class="account-label">Correo</span>
+            <strong id="accountEmail">—</strong>
+          </div>
+          <div class="account-stat">
+            <span class="account-label">Plan actual</span>
+            <strong id="accountPlan">Básico ($18.900/mes)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container welcome-catalog" aria-labelledby="catalogHeading">
+      <h2 id="catalogHeading" class="section-title">Recomendados para ti</h2>
+      <div class="welcome-grid">
+        <article class="welcome-movie-card">
+          <img src="assets/poster-1.jpg" alt="Horizonte Carmesí" />
+          <div class="welcome-movie-info">
+            <span class="meta-pill">Nueva serie · 2026</span>
+            <h3>Horizonte Carmesí</h3>
+            <p>Una astronauta aislada descubre un monolito pulsante en un planeta de obsidiana.</p>
+          </div>
+        </article>
+
+        <article class="welcome-movie-card">
+          <img src="assets/poster-2.jpg" alt="Sombras de Bogotá" />
+          <div class="welcome-movie-info">
+            <span class="meta-pill">Original · 18+</span>
+            <h3>Sombras de Bogotá</h3>
+            <p>En una Bogotá lluviosa, un exinspector sigue la pista de una red clandestina.</p>
+          </div>
+        </article>
+
+        <article class="welcome-movie-card">
+          <img src="assets/poster-3.jpg" alt="El Portal de la Niebla" />
+          <div class="welcome-movie-info">
+            <span class="meta-pill">Top 10 · Fantasía</span>
+            <h3>El Portal de la Niebla</h3>
+            <p>Un umbral esmeralda oculto en los Andes despierta antiguos guardianes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="bienvenida.js"></script>
+</body>
+</html>

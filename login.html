@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión — CineFlix Colombia</title>
+  <meta name="description" content="Inicia sesión en CineFlix Colombia para disfrutar películas y series ilimitadas." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='22' fill='%23E50914'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-backdrop" aria-hidden="true">
+    <img src="assets/hero-bg.jpg" alt="" class="auth-bg-img" />
+    <div class="auth-bg-overlay"></div>
+  </div>
+
+  <header class="auth-header">
+    <a href="/" class="brand-logo" aria-label="CineFlix Inicio">
+      <svg viewBox="0 0 180 48" class="logo-svg" aria-hidden="true">
+        <text x="0" y="38" font-family="'Bebas Neue', Impact, sans-serif" font-size="44" font-weight="900" letter-spacing="2" fill="#E50914">CINEFLIX</text>
+      </svg>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="loginHeading">
+      <h1 id="loginHeading" class="auth-title">Inicia sesión</h1>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="auth-field">
+          <input
+            type="email"
+            id="loginEmail"
+            class="auth-input"
+            placeholder="Email o número de celular"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="auth-field">
+          <input
+            type="password"
+            id="loginPassword"
+            class="auth-input"
+            placeholder="Contraseña"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+          Iniciar sesión
+        </button>
+
+        <p class="auth-feedback" id="loginFeedback" aria-live="polite"></p>
+      </form>
+
+      <p class="auth-switch">
+        ¿Primera vez en CineFlix? <a href="/registro.html">Regístrate ahora</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <div class="auth-footer-inner">
+      <p class="auth-footer-contact">¿Preguntas? Llama al <a href="tel:018005190000">01 800 519 0000</a></p>
+      <ul class="auth-footer-links">
+        <li><a href="/#faq-heading">Preguntas frecuentes</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="#">Términos de uso</a></li>
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Preferencias de cookies</a></li>
+        <li><a href="#">Información corporativa</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="login.js"></script>
+</body>
+</html>
