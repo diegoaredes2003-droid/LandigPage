@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Landing page inspirada en netflix.co con API REST para correo de bienvenida",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "jest"

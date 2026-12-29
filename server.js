@@ -11,6 +11,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
+app.get('/health', (_req, res) => {
+  res.status(200).json({ ok: true });
+});
+
 app.get('/registro', (_req, res) => {
   res.sendFile(path.join(__dirname, 'registro.html'));
 });
